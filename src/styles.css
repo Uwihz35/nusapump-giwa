@@ -1,0 +1,135 @@
+:root {
+  color-scheme: dark;
+  --bg: #07090d;
+  --bg-2: #0d131c;
+  --panel: #121925;
+  --line: #243044;
+  --text: #eef3f8;
+  --muted: #93a0b3;
+  --gold: #f0b429;
+  --teal: #3ee0c5;
+  --danger: #ff7b8a;
+  --ok: #7dffa3;
+  font-family: "IBM Plex Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; min-height: 100%; }
+body {
+  background:
+    radial-gradient(circle at top left, rgba(62, 224, 197, 0.12), transparent 28%),
+    radial-gradient(circle at top right, rgba(240, 180, 41, 0.12), transparent 24%),
+    var(--bg);
+}
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; }
+h1, h2, h3, .brand { font-family: Sora, sans-serif; }
+
+.shell { min-height: 100vh; display: flex; flex-direction: column; }
+.topbar, .footer, .page, .banner { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+}
+.brand { display: flex; gap: 12px; align-items: center; }
+.brand small { display: block; color: var(--muted); font-family: "IBM Plex Sans", sans-serif; font-size: 12px; }
+.brand-mark, .ammora-mark {
+  width: 36px; height: 36px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--teal), var(--gold));
+}
+nav { display: flex; gap: 14px; align-items: center; }
+nav a, .linkish { color: var(--muted); background: none; border: 0; cursor: pointer; }
+nav a.active, nav a:hover, .linkish:hover { color: var(--text); }
+.wallet-cluster { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.wallet-meta { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); }
+.wallet-meta strong { color: var(--text); }
+
+.banner, .notice, .empty, .hero-panel, .token-card, .trade-panel, .curve-card, .modal, .drawer {
+  background: rgba(18, 25, 37, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.banner { padding: 12px 16px; margin-bottom: 8px; color: var(--muted); display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.banner.warn { border-color: #6a4b16; color: #ffd789; }
+.page { padding: 18px 0 48px; }
+.page.narrow { width: min(720px, calc(100% - 32px)); }
+.hero-panel, .curve-card, .trade-panel { padding: 22px; }
+.hero-panel { display: flex; justify-content: space-between; gap: 20px; align-items: end; }
+.hero-actions, .toolbar, .segmented, .stack { display: flex; gap: 10px; flex-wrap: wrap; }
+.lede, .muted, .eyebrow { color: var(--muted); }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; }
+h1 { margin: 8px 0 10px; font-size: clamp(28px, 4vw, 44px); }
+.toolbar { margin: 22px 0; }
+.toolbar input, .stack input, .stack textarea, .trade-panel input, label input, label textarea {
+  width: 100%;
+  background: var(--bg-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.toolbar input { flex: 1; min-width: 220px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.token-card { padding: 16px; display: block; }
+.token-card-top { display: flex; gap: 12px; align-items: start; }
+.token-card h3, .token-card p { margin: 0; }
+.token-avatar {
+  width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center;
+  background: #1b2738; color: var(--gold); font-weight: 700;
+}
+.token-card dl, .curve-stats, .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 0; }
+.token-card dt, .curve-stats dt, .detail-grid dt { color: var(--muted); font-size: 12px; }
+.token-card dd, .curve-stats dd, .detail-grid dd { margin: 2px 0 0; }
+.progress-track { height: 8px; background: #1b2738; border-radius: 99px; overflow: hidden; margin-top: 12px; }
+.progress-track span { display: block; height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold)); }
+.pill { border-radius: 999px; padding: 4px 8px; font-size: 12px; background: #1b2738; }
+.pill.ok, .status-1 { color: var(--ok); }
+.status-2 { color: var(--gold); }
+.status-3 { color: var(--teal); }
+.primary, .ghost, .segmented button {
+  border-radius: 12px; padding: 10px 14px; border: 1px solid var(--line); cursor: pointer;
+}
+.primary { background: linear-gradient(135deg, #f0b429, #ffcf6a); color: #1a1406; border: 0; font-weight: 600; }
+.ghost, .segmented button { background: transparent; color: var(--text); }
+.segmented button.active { background: #1b2738; border-color: var(--gold); }
+.stack { display: grid; }
+.stack label, .trade-panel label, .wrap-box label { display: grid; gap: 6px; color: var(--muted); }
+.error { color: var(--danger); }
+.notice { padding: 12px 14px; }
+.token-layout { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 18px; }
+.trade-panel { display: grid; gap: 12px; align-content: start; }
+.curve-card { overflow: hidden; }
+.curve-svg { width: 100%; height: 180px; margin-top: 8px; display: block; }
+.curve-head { display: flex; justify-content: space-between; align-items: end; }
+.wrap-box { display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.footer { display: flex; justify-content: space-between; gap: 16px; padding: 24px 0 36px; color: var(--muted); }
+.ammora-badge {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 13px;
+}
+.ammora-badge.compact { padding: 6px 10px; }
+.ammora-mark { width: 14px; height: 14px; border-radius: 50%; }
+.modal-backdrop, .drawer-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.62); display: grid; place-items: center; z-index: 20;
+}
+.modal { width: min(560px, calc(100% - 24px)); padding: 20px; }
+.modal header, .drawer header, .modal footer { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+.modal-body, .preview-grid { display: grid; gap: 8px; margin: 16px 0; }
+.drawer-backdrop { place-items: stretch end; }
+.drawer { width: min(420px, 100%); height: 100%; border-radius: 0; padding: 22px; overflow: auto; }
+.drawer ol { padding-left: 18px; display: grid; gap: 14px; }
+.grad-section { margin-top: 28px; }
+
+@media (max-width: 860px) {
+  .topbar, .hero-panel, .token-layout, .footer { display: grid; }
+  .token-layout { grid-template-columns: 1fr; }
+  .hero-panel { align-items: start; }
+  nav { flex-wrap: wrap; }
+  .token-card dl, .curve-stats, .detail-grid { grid-template-columns: 1fr 1fr; }
+  .trade-panel { width: 100%; }
+}
